@@ -182,7 +182,7 @@ def chown_recursive(path, uid, gid):
     if os.path.isdir(path):
         for dirpath, dirnames, filenames in os.walk(path, followlinks=False):
             for dname in dirnames:
-                os.chown(os.path.join(dirpath, dname), int(uid), int(gid))
+                os.chown(os.path.join(dirpath, dname), int(uid), int(gid), follow_symlinks=False)
             for fname in filenames:
                 os.chown(os.path.join(dirpath, fname), int(uid), int(gid), follow_symlinks=False)
 
